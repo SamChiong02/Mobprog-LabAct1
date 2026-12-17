@@ -7,7 +7,7 @@ class AppColors {
   AppColors._();
 
   // Facebook blue, used for the app bar title and the like button.
-  static const Color facebookBlue = Color(0xFF1877F2);
+  static const Color facebookBlue = Color(0xFF6A3DB8);
   static const Color white = Colors.white;
   static const Color black = Colors.black;
   static const Color grey = Colors.grey;

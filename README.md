@@ -19,3 +19,10 @@ Lab Act 2****************
 Discussion question: Discuss how you manage to do the posts and the notification efficiently. Also, how you have accomplished the enhancement states the challenges and how you address them.
 
 -I used list view builder and separator for the notification to build the rows automatically. I added a marketplace page for the bottom navigator enhancement. I named it whisper and made the constraint for the color into royal purple.
+
+Lab Act 3****************
+
+Discussion question: Discuss how you integrate the widgets to another screen. What are the challenges that you have encountered and how you addressed it.
+-I reused my widgets on other screens by passing data through their constructors. PostCard shows posts in both the newsfeed and the profile, CustomInformation is used for notifications and the About tab, and CustomButton makes the Follow and Message buttons.
+
+One challenge was handling both asset and network images. I checked whether the path starts with "http" and added a fallback for empty or broken images. Another was renaming widgets, which meant updating their imports and class names.

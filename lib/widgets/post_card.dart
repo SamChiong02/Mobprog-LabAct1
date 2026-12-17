@@ -3,41 +3,60 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-// One post in the newsfeed: avatar, name, date, post text,
-// an optional image, and the like, comment, and share row.
-// Enhancement 1: the image area uses the Image widget.
-// Enhancement 2: the avatar uses a profile image.
-// Enhancement 3: the like and comment buttons are widgets.
-
-class NewsFeedCard extends StatelessWidget {
-  const NewsFeedCard({
+class PostCard extends StatefulWidget {
+  const PostCard({
     super.key,
-    required this.authorName,
+    required this.userName,
     required this.date,
-    required this.text,
-    required this.likes,
+    required this.postContent,
+    required this.numOfLikes,
     this.comments = 0,
     this.shares = 0,
-    this.imageAsset,
-    this.iconavatar,
-    required this.onLike,
-    this.isliked=false,
+    this.imageUrl,
+    this.profileImageUrl,
+    this.onLike,
+    this.isliked = false,
   });
 
-  final String authorName;
+  final String userName;
   final String date;
-  final String text;
-  final int likes;
+  final String postContent;
+  final int numOfLikes;
   final int comments;
   final int shares;
-  final String? imageAsset;
-  final String? iconavatar;
-  final VoidCallback onLike;
+  final String? imageUrl;
+  final String? profileImageUrl;
+  final VoidCallback? onLike;
   final bool isliked;
-  
+
+  @override
+  State<PostCard> createState() => _PostCardState();
+}
+
+class _PostCardState extends State<PostCard> {
+  bool _liked = false;
+
+  void _toggleLike() {
+    if (widget.onLike != null) {
+      widget.onLike!();
+    } else {
+      setState(() => _liked = !_liked);
+    }
+  }
+
+  ImageProvider? _provider(String? path) {
+    if (path == null || path.isEmpty) return null;
+    if (path.startsWith('http')) return NetworkImage(path);
+    return AssetImage(path);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final avatar = _provider(widget.profileImageUrl);
+    final image = _provider(widget.imageUrl);
+    final isLiked = widget.onLike != null ? widget.isliked : _liked;
+    final likes = widget.numOfLikes + (widget.onLike == null && _liked ? 1 : 0);
+
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
       color: AppColors.white,
@@ -46,28 +65,24 @@ class NewsFeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Avatar, name, and date.
             Row(
               children: [
-                // TODO (Enhancement 2): Use or change the avatar for the
-                // user profile image. Replace the icon below with a
-                // CircleAvatar using an AssetImage or NetworkImage.
                 CircleAvatar(
                   radius: 20.r,
                   backgroundColor: AppColors.lightGrey,
-                  backgroundImage: iconavatar != null ? AssetImage(iconavatar!) : null,
-                  child: iconavatar == null ? const Icon(Icons.person, color: AppColors.grey) : null,
+                  backgroundImage: avatar,
+                  child: avatar == null ? const Icon(Icons.person, color: AppColors.grey) : null,
                 ),
                 SizedBox(width: 10.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: authorName,
+                      text: widget.userName,
                       fontWeight: FontWeight.bold,
                     ),
                     CustomText(
-                      text: date,
+                      text: widget.date,
                       fontSize: 13,
                       color: AppColors.grey,
                     ),
@@ -78,19 +93,13 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 10.h),
-            // Post text.
-            CustomText(text: text),
+            CustomText(text: widget.postContent),
             SizedBox(height: 10.h),
-            // Post image, shown only when the post has one.
-            // TODO (Enhancement 1): Use a widget for the area of images.
-            // The Image widget shows the image only when imageAsset
-            // is not null. See: Image class, widgets library, Dart API.
-            // If the image file is missing, a grey placeholder shows.
-            if (imageAsset != null)
+            if (image != null)
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
-                child: Image.asset(
-                  imageAsset!,
+                child: Image(
+                  image: image,
                   width: double.infinity,
                   height: 200.h,
                   fit: BoxFit.cover,
@@ -109,7 +118,6 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ),
             SizedBox(height: 10.h),
-            // Likes, comments, and shares.
             Row(
               children: [
                 const Icon(
@@ -121,25 +129,21 @@ class NewsFeedCard extends StatelessWidget {
                 CustomText(text: '$likes'),
                 const Spacer(),
                 CustomText(
-                  text: '$comments Comments   $shares Shares',
+                  text: '${widget.comments} Comments   ${widget.shares} Shares',
                   fontSize: 13,
                   color: AppColors.grey,
                 ),
               ],
             ),
             const Divider(),
-            // Like, Comment, and Share buttons.
-            // TODO (Enhancement 3): Change the like and comment icon
-            // buttons into widget-based buttons. They are already
-            // widgets below; style them to match the example output.
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 _ActionButton(
-                  icon: isliked ? Icons.thumb_up : Icons.thumb_up_outlined,
+                  icon: isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
                   label: 'Like',
-                  onTap: onLike,
-                  isActive: isliked, 
+                  onTap: _toggleLike,
+                  isActive: isLiked,
                 ),
                 _ActionButton(
                   icon: Icons.comment_outlined,
@@ -154,7 +158,6 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 8.h),
-            // Write a comment field.
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               decoration: BoxDecoration(
@@ -173,13 +176,12 @@ class NewsFeedCard extends StatelessWidget {
   }
 }
 
-// A small like, comment, or share button.
 class _ActionButton extends StatelessWidget {
   const _ActionButton({
     required this.icon,
     required this.label,
     required this.onTap,
-    this.isActive =false,
+    this.isActive = false,
   });
 
   final IconData icon;
@@ -194,9 +196,9 @@ class _ActionButton extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Icon(icon, color:color, size: 20),
+          Icon(icon, color: color, size: 20),
           SizedBox(width: 6.w),
-          CustomText(text: label, color:color),
+          CustomText(text: label, color: color),
         ],
       ),
     );

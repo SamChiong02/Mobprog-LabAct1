@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 
-// Values used in many places: colors for the app.
-// Change these values to fit your own app.
-
 class AppColors {
   AppColors._();
 
-  // Facebook blue, used for the app bar title and the like button.
   static const Color facebookBlue = Color(0xFF6A3DB8);
   static const Color white = Colors.white;
   static const Color black = Colors.black;
@@ -14,3 +10,9 @@ class AppColors {
   static const Color lightGrey = Color(0xFFF0F2F5);
   static const Color background = Color(0xFFF0F2F5);
 }
+
+const Color FB_DARK_PRIMARY = Color(0xFF6A3DB8);
+
+String avatarFor(String name) => name == 'Sam Chiong'
+    ? 'assets/icons/tiger.jpg'
+    : 'https://picsum.photos/id/1060/200/200';

@@ -3,9 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
-
-// The main screen: an app bar whose title changes with the selected tab
-// and a bottom navigation bar (Home, Notifications, Marketplace).
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,13 +19,14 @@ class _HomeScreenState extends State<HomeScreen> {
     NewsFeedScreen(),
     NotificationScreen(),
     Center(child: Text('Marketplace')),
+    ProfileScreen(),
   ];
 
-  // Enhancement 2: one title per tab, in the same order as _pages.
   static const List<String> _titles = <String>[
     'whisper',
     'Notifications',
     'Marketplace',
+    'Sam Chiong',
   ];
 
   void _onItemTapped(int index) {
@@ -51,17 +50,18 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          // Enhancement 3: the extra item.
           BottomNavigationBarItem(
             icon: Icon(Icons.storefront),
             label: 'Marketplace',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         currentIndex: _selectedIndex,
         selectedItemColor: AppColors.facebookBlue,

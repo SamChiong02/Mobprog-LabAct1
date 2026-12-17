@@ -1,14 +1,16 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 import 'package:flutter/material.dart';
+import '../constants.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// One notification's data, like the Post model in the newsfeed.
 class NotificationData {
-  const NotificationData(this.name, this.post, this.description);
+  const NotificationData(this.name, this.post, this.description,
+      [this.imageUrl = '']);
 
   final String name;
   final String post;
   final String description;
+  final String imageUrl;
 }
 
 class NotificationScreen extends StatefulWidget {
@@ -19,10 +21,11 @@ class NotificationScreen extends StatefulWidget {
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
-  // 20 notifications. Keep descriptions short so they fit in one row.
   final List<NotificationData> _notifications = const [
-    NotificationData('Sam Chiong', 'a photo', 'Check out my new pic'),
-    NotificationData('Jacho Aberin', 'a status', 'Kicking off the holidays'),
+    NotificationData('Sam Chiong', 'a photo', 'Check out my new pic',
+        'assets/icons/tiger.jpg'),
+    NotificationData('Jacho Aberin', 'a status', 'Kicking off the holidays',
+        'https://picsum.photos/id/1060/200/200'),
     NotificationData('Sam Chiong', 'a status', 'Kamusta everyone!'),
     NotificationData('Jacho Aberin', 'a photo', 'Santa came early'),
     NotificationData('Sam Chiong', 'a story', 'Rainy day in QC'),
@@ -53,10 +56,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(),
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return notif.Notification(
+          return CustomInformation(
             name: item.name,
-            post: item.post,
+            post: 'Posted: ${item.post}',
             description: item.description,
+            imageUrl: avatarFor(item.name),
           );
         },
       ),

@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
-
-// The newsfeed: a list of two posts.
-// TODO: Post 1 is YOUR post. Replace 'Your Name' with your own name
-// and write your own post text.
-// TODO: Post 2 is by a CLASSMATE you pick. Replace "Classmate's Name"
-// with their name and write their post text.
+import '../widgets/post_card.dart';
+import '../constants.dart';
 
 class Post {
   Post({
@@ -17,7 +12,7 @@ class Post {
     this.shares = 0,
     this.imageAsset,
     this.iconavatar,
-    this.isliked =false,
+    this.isliked = false,
   });
 
   final String authorName;
@@ -39,7 +34,7 @@ class NewsFeedScreen extends StatefulWidget {
 }
 
 class _NewsFeedScreenState extends State<NewsFeedScreen> {
-    final List<Post> _posts = [
+  final List<Post> _posts = [
     Post(
       authorName: 'Sam Chiong',
       date: 'October 11',
@@ -138,7 +133,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
     setState(() {
       final post = _posts[index];
       post.isliked = !post.isliked;
-      post.likes += post.isliked ? 1 : -1; 
+      post.likes += post.isliked ? 1 : -1;
     });
   }
 
@@ -148,16 +143,16 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
-          authorName: post.authorName,
+        return PostCard(
+          userName: post.authorName,
           date: post.date,
           shares: post.shares,
-          text: post.text,
-          likes: post.likes,
-          comments:post.comments,
+          postContent: post.text,
+          numOfLikes: post.likes,
+          comments: post.comments,
           isliked: post.isliked,
-          imageAsset: post.imageAsset,
-          iconavatar:post.iconavatar,
+          imageUrl: post.imageAsset,
+          profileImageUrl: avatarFor(post.authorName),
           onLike: () => _likePost(index),
         );
       },

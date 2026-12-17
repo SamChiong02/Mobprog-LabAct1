@@ -16,6 +16,8 @@ class NewsFeedCard extends StatelessWidget {
     required this.date,
     required this.text,
     required this.likes,
+    this.comments = 0,
+    this.shares = 0,
     this.imageAsset,
     this.iconavatar,
     required this.onLike,
@@ -26,6 +28,8 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final String text;
   final int likes;
+  final int comments;
+  final int shares;
   final String? imageAsset;
   final String? iconavatar;
   final VoidCallback onLike;
@@ -116,8 +120,8 @@ class NewsFeedCard extends StatelessWidget {
                 SizedBox(width: 4.w),
                 CustomText(text: '$likes'),
                 const Spacer(),
-                const CustomText(
-                  text: '42 Comments   5 Shares',
+                CustomText(
+                  text: '$comments Comments   $shares Shares',
                   fontSize: 13,
                   color: AppColors.grey,
                 ),

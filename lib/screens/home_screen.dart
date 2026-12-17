@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
+import 'notification_screen.dart';
 
-// The main screen: a "facebook" app bar and a bottom navigation bar
-// (Home, Notifications). Tapping Home shows the newsfeed.
+// The main screen: an app bar whose title changes with the selected tab
+// and a bottom navigation bar (Home, Notifications, Marketplace).
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -18,7 +19,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
-    Center(child: Text('Notifications')),
+    NotificationScreen(),
+    Center(child: Text('Marketplace')),
+  ];
+
+  // Enhancement 2: one title per tab, in the same order as _pages.
+  static const List<String> _titles = <String>[
+    'whisper',
+    'Notifications',
+    'Marketplace',
   ];
 
   void _onItemTapped(int index) {
@@ -32,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'facebook',
+          _titles[_selectedIndex],
           style: TextStyle(
             color: AppColors.facebookBlue,
             fontSize: 28.sp,
@@ -47,6 +56,11 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
+          ),
+          // Enhancement 3: the extra item.
+          BottomNavigationBarItem(
+            icon: Icon(Icons.storefront),
+            label: 'Marketplace',
           ),
         ],
         currentIndex: _selectedIndex,
